@@ -1,0 +1,72 @@
+<div class="container my-5">
+  @if (conference) {
+    <div class="card shadow-sm overflow-hidden">
+      <div class="row g-0">
+        <div class="col-md-5">
+          <img
+            [src]="conference.imageUrl"
+            [alt]="conference.titre"
+            class="img-fluid h-100 w-100 object-fit-cover"
+            style="min-height: 280px;"
+          />
+        </div>
+        <div class="col-md-7">
+          <div class="card-body p-4 d-flex flex-column h-100">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-primary">{{ conference.category }}</span>
+              <span class="text-muted fw-semibold">{{ conference.prix }} DT</span>
+            </div>
+
+            <h2 class="card-title mb-3">{{ conference.titre | uppercase }}</h2>
+            <p class="card-text text-secondary mb-4">{{ conference.description }}</p>
+
+            <ul class="list-unstyled mb-4">
+              <li class="mb-2">
+                <strong>Date :</strong> {{ conference.date | date: 'dd/MM/yyyy' }}
+              </li>
+              <li class="mb-2">
+                <strong>Lieu :</strong> {{ conference.lieu }}
+              </li>
+              <li class="mb-2">
+                <strong>Places restantes :</strong>
+                <span [class.text-danger]="conference.nbPlaces === 0" [class.text-success]="conference.nbPlaces > 0">
+                  {{ conference.nbPlaces }}
+                </span>
+              </li>
+              <li>
+                <strong>Likes :</strong> {{ conference.nbLikes }}
+              </li>
+            </ul>
+
+            <div class="mt-auto d-flex flex-wrap gap-2">
+              <button
+                class="btn"
+                [class.btn-success]="conference.nbPlaces > 0"
+                [class.btn-danger]="conference.nbPlaces === 0"
+                [disabled]="conference.nbPlaces === 0"
+                (click)="inscrire()"
+              >
+                S'inscrire
+              </button>
+              <button class="btn btn-outline-danger" (click)="like()">
+                ❤️ Like ({{ conference.nbLikes }})
+              </button>
+              <button class="btn btn-warning" (click)="addToFavorite()">
+                ⭐ Favoris
+              </button>
+              <a routerLink="/conferences" class="btn btn-outline-secondary ms-auto">
+                Retour à la liste
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning text-center p-4">
+      <h4 class="alert-heading">Conférence introuvable</h4>
+      <p class="mb-3">Aucune conférence ne correspond à cet identifiant.</p>
+      <a routerLink="/conferences" class="btn btn-primary">Retour aux conférences</a>
+    </div>
+  }
+</div>

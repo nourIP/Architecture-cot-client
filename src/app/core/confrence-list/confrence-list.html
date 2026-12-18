@@ -11,7 +11,10 @@
               <h5 class="card-title">{{ conf.titre | uppercase }}</h5>
               <p class="card-text text-muted">{{ conf.category }}</p>
               <p class="card-text"><strong>Places :</strong> {{ conf.nbPlaces }}</p>
-              <button class="btn btn-warning mt-auto" (click)="addToFavorite(conf)">⭐ Add to Favorite</button>
+              <div class="mt-auto d-flex gap-2">
+                <button class="btn btn-warning flex-grow-1" (click)="addToFavorite(conf)">⭐ Add to Favorite</button>
+                <a [routerLink]="['/conferences', conf.id]" class="btn btn-outline-primary">Détails</a>
+              </div>
             </div>
           </div>
         </div>

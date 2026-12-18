@@ -46,7 +46,7 @@
               </p>
             </div>
 
-            <div class="action-wrap">
+            <div class="action-wrap d-flex gap-2 justify-content-center">
               <button
                 class="btn-action"
                 [class.btn-green]="conf.nbPlaces > 0"
@@ -56,6 +56,9 @@
               >
                 S'inscrire
               </button>
+              <a [routerLink]="['/conferences', conf.id]" class="btn btn-outline-primary btn-sm d-flex align-items-center">
+                Détails
+              </a>
             </div>
           </div>
         </div>
